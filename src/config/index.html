@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://* http://*; connect-src 'self' https://* http://* wss://* ws://*;">
+  <title>Nexus Meme Overlay - Configuration</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Import Space Grotesk, Poppins, and Inter fonts for maximum aesthetic visual layout -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="config-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <img src="logo.png" class="logo-img" alt="Nexus Logo">
+        <div>
+          <h1><span class="nexus-gradient-text">Nexus Overlay</span><span class="app-version">v1.0.0</span></h1>
+          <p class="subtitle">Affichez instantanément vos mèmes Discord</p>
+        </div>
+      </div>
+      <!-- Connection Status Badge -->
+      <div id="status-badge" class="status-badge disconnected">
+        <span class="status-dot"></span>
+        <span id="status-text">Déconnecté</span>
+      </div>
+    </header>
+
+    <!-- Main Form Grid -->
+    <main class="config-grid">
+      <!-- Left Column -->
+      <div class="config-col">
+        <!-- Connection Card -->
+        <div class="card glass">
+          <h2>Connexion Serveur</h2>
+
+          <div class="input-group">
+            <label for="server-url">Adresse du serveur central</label>
+            <input type="url" id="server-url" placeholder="https://votre-serveur.onrender.com" autocomplete="off">
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <span class="switch-label">Activer la synchronisation</span>
+              <p class="switch-desc">Se connecter pour recevoir les mèmes en temps réel</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="connection-toggle">
+              <span class="slider-round"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <span class="switch-label">Lancer au démarrage</span>
+              <p class="switch-desc">Ouvrir l'application au démarrage de Windows</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="autostart-toggle">
+              <span class="slider-round"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Style Card -->
+        <div class="card glass">
+          <h2>Style & Visibilité</h2>
+
+          <div class="switch-row">
+            <div>
+              <span class="switch-label">Arrière-plan transparent</span>
+              <p class="switch-desc">Masquer le fond sombre de l'overlay</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="transparent-bg-toggle">
+              <span class="slider-round"></span>
+            </label>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <span class="switch-label">Texte agrandi</span>
+              <p class="switch-desc">Augmenter la taille de la police du texte</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="large-text-toggle">
+              <span class="slider-round"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="config-col">
+        <!-- Placement & Sizing Card -->
+        <div class="card glass">
+          <h2>Paramètres de l'Overlay</h2>
+
+          <!-- Position Presets -->
+          <div class="input-group">
+            <label for="meme-position">Emplacement de l'affichage</label>
+            <select id="meme-position">
+              <option value="top-left">Haut - Gauche</option>
+              <option value="top-right" selected>Haut - Droite (Recommandé)</option>
+              <option value="bottom-left">Bas - Gauche</option>
+              <option value="bottom-right">Bas - Droite</option>
+              <option value="center">Centre de l'écran</option>
+            </select>
+          </div>
+
+          <!-- Sizing Slider -->
+          <div class="input-group">
+            <div class="label-row">
+              <label for="meme-size">Largeur maximale</label>
+              <span id="size-value" class="value-badge">350px</span>
+            </div>
+            <div class="range-container">
+              <input type="range" id="meme-size" min="200" max="700" step="10" value="350">
+            </div>
+          </div>
+
+          <!-- Sizing Details -->
+          <div class="row">
+            <!-- Duration selector -->
+            <div class="input-group half">
+              <label for="meme-duration">Durée d'affichage</label>
+              <select id="meme-duration">
+                <option value="3">3 secondes</option>
+                <option value="5">5 secondes</option>
+                <option value="6" selected>6 secondes</option>
+                <option value="8">8 secondes</option>
+                <option value="10">10 secondes</option>
+                <option value="15">15 secondes</option>
+              </select>
+            </div>
+
+            <!-- Animation choice -->
+            <div class="input-group half">
+              <label for="meme-animation">Type de transition</label>
+              <select id="meme-animation">
+                <option value="slide" selected>Glissement (Slide-in)</option>
+                <option value="fade">Fondu (Fade-in)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Audio notification toggle -->
+          <div class="switch-row spacer">
+            <div>
+              <span class="switch-label">Notification sonore</span>
+              <p class="switch-desc">Jouer un léger pop lors de la réception d'un mème</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="sound-toggle" checked>
+              <span class="slider-round"></span>
+            </label>
+          </div>
+
+          <!-- Synthèse vocale toggle -->
+          <div class="switch-row spacer">
+            <div>
+              <span class="switch-label">Lecture à voix haute (TTS)</span>
+              <p class="switch-desc">Lire le message à voix haute (style don Twitch)</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="tts-toggle" checked>
+              <span class="slider-round"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>

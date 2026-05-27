@@ -1,0 +1,29 @@
+# Node.js dependencies
+node_modules/
+
+# Compilation and packaging outputs
+dist/
+
+# Documentation guidelines (As requested to be ignored)
+UI Component Rules.md
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Operating System temporary files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# IDEs and editors configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

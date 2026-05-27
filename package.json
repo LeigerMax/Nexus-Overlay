@@ -1,0 +1,49 @@
+{
+  "name": "nexus-overlay",
+  "version": "1.0.0",
+  "description": "Desktop Meme Overlay application connected to Discord via WebSockets",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist": "electron-builder --win appx"
+  },
+  "keywords": [
+    "electron",
+    "overlay",
+    "discord",
+    "meme"
+  ],
+  "author": "Nexus Team",
+  "license": "MIT",
+  "dependencies": {
+    "socket.io-client": "^4.7.5"
+  },
+  "devDependencies": {
+    "electron": "^30.0.1",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.allmaxou.nexusoverlay",
+    "productName": "Nexus Overlay",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "appx"
+      ]
+    },
+    "appx": {
+      "identityName": "Allmaxou.NexusOverlay",
+      "publisher": "CN=FDD0101D-F4C1-444F-AFC1-74A3DFBBDC93",
+      "publisherDisplayName": "Allmaxou",
+      "displayName": "Nexus Overlay",
+      "languages": [
+        "fr-FR",
+        "en-US"
+      ],
+      "showNameOnTiles": true
+    }
+  }
+}

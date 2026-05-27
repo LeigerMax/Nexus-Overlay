@@ -1,0 +1,212 @@
+/* Global Overlay Reset & Design Tokens */
+:root {
+  --nexus-bg-main: #0F111A;
+  --nexus-bg-surface: #1E2235;
+  --nexus-bg-overlay-panel: rgba(15, 17, 26, 0.8);
+  
+  --nexus-accent-primary: #6366F1;
+  --nexus-accent-secondary: #06B6D4;
+  
+  --nexus-text-main: #F8FAFC;
+  --nexus-text-muted: #94A3B8;
+  --nexus-border-color: #334155;
+
+  --nexus-font-heading: 'Space Grotesk', 'Poppins', system-ui, sans-serif;
+  --nexus-font-body: 'Inter', system-ui, sans-serif;
+
+  --nexus-radius-button: 8px;
+  --nexus-radius-card: 12px;
+  
+  --nexus-transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --nexus-glass-blur: blur(10px);
+  --nexus-glow-effect: 0 0 15px rgba(99, 102, 241, 0.4);
+
+  /* Dynamic variable overridden by Javascript */
+  --meme-max-width: 350px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background: transparent !important;
+  overflow: hidden;
+  font-family: var(--nexus-font-body);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10px;
+}
+
+/* Meme Card Component */
+.meme-card {
+  position: relative;
+  width: 100%;
+  max-width: var(--meme-max-width);
+  background: var(--nexus-bg-overlay-panel);
+  border: 1px solid var(--nexus-border-color);
+  border-radius: var(--nexus-radius-card);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.75),
+    var(--nexus-glow-effect);
+  padding: 12px;
+  backdrop-filter: var(--nexus-glass-blur);
+  will-change: transform, opacity;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Transparent Background Modifier (Twitch-like glassmorphism) */
+.meme-card.transparent-bg {
+  background: rgba(15, 17, 26, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.4),
+    var(--nexus-glow-effect) !important;
+}
+
+.meme-card.transparent-bg .author-badge {
+  background: rgba(15, 17, 26, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.meme-card.transparent-bg .image-wrapper {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Large Text Modifier */
+.meme-card.large-text .caption-container {
+  font-size: 18px !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+}
+
+.meme-card.large-text .author-name {
+  font-size: 13.5px !important;
+}
+
+.meme-card.large-text .author-icon {
+  font-size: 13.5px !important;
+}
+
+/* Author Badge */
+.author-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.author-icon {
+  font-size: 11px;
+}
+
+.author-name {
+  font-family: var(--nexus-font-heading);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--nexus-text-main);
+  letter-spacing: 0.3px;
+}
+
+/* Image Wrapper */
+.image-wrapper {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--nexus-border-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#meme-image,
+#meme-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  max-height: calc(var(--meme-max-width) * 1.1);
+  /* Keeps proportional height constraints */
+}
+
+/* Text Caption */
+.caption-container {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--nexus-text-main);
+  font-weight: 400;
+  padding: 4px 6px 6px 6px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* State Classes & Animations */
+.hidden {
+  display: none !important;
+  opacity: 0;
+}
+
+/* Entry Animation Types */
+.animate-slide-in {
+  animation: memeEntranceSlide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: memeEntrance 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Exit Animation */
+.animate-fade-out {
+  animation: fade-out 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+/* Keyframes */
+@keyframes memeEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes memeEntranceSlide {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.94);
+  }
+}

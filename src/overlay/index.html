@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://* http://*; media-src 'self' data: https://* http://*; connect-src 'self';">
+  <title>Nexus Meme Overlay</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Import Space Grotesk, Poppins, and Inter fonts from Google Fonts for a highly premium layout -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Meme Container (Hidden by default) -->
+  <div id="meme-card" class="meme-card hidden">
+    <!-- Author Badge -->
+    <div class="author-badge">
+      <span class="author-icon">💬</span>
+      <span id="meme-author" class="author-name">Maxou#1337</span>
+    </div>
+
+    <!-- Image Container -->
+    <div class="image-wrapper">
+      <img id="meme-image" src="" alt="Mème Discord">
+      <video id="meme-video" autoplay loop playsinline class="hidden"></video>
+    </div>
+
+    <!-- Text Caption -->
+    <div id="meme-caption" class="caption-container">
+      Quand le code compile du premier coup !
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
